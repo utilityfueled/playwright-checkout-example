@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="robots" content="noindex">
+    <title>Subscription checkout • Morrow Atlas demo</title>
+    <link rel="stylesheet" href="checkout.css">
+  </head>
+  <body>
+    <main>
+      <header>
+        <div>
+          <p class="label">Digital subscription</p>
+          <h1>Morrow Atlas</h1>
+        </div>
+        <svg viewBox="0 0 230 112" aria-hidden="true" focusable="false">
+          <circle cx="127" cy="47" r="34" fill="#ffad65"/>
+          <path fill="#95bbc3" d="M0 109 72 50l10 5 18-13 67 42 63-37v65H0Z"/>
+          <path fill="#45878a" d="M0 112 56 79l36 9 66-33 7 3 40-32 32 18v68Z"/>
+          <path fill="#1d5355" d="m56 112 102-27 37-22 36-12v61Z"/>
+          <path fill="#f5e9cc" d="m88 112 51-18-39 2 41-23-24 20 40-2-39 21Z"/>
+          <path fill="none" stroke="#1d5355" stroke-width="2" d="M47 24q9-1 12 6 1-6 10-9m-4 19q5-1 8 3 3-5 8-6"/>
+        </svg>
+      </header>
+      <section aria-label="Order details">
+        <fieldset>
+          <legend>Billing cycle</legend>
+          <div class="options">
+            <label><input type="radio" name="cycle" value="monthly" checked>Monthly</label>
+            <label><input type="radio" name="cycle" value="annual">Annual</label>
+          </div>
+        </fieldset>
+        <section aria-live="polite">
+          <h2>Total due today <span data-testid="total">$12.00</span></h2>
+          <p id="renewal">Renews monthly on February 1, 2027.</p>
+        </section>
+        <p data-testid="terms">Cancel anytime from billing settings.</p>
+        <button type="button" id="review">Review order <span aria-hidden="true">→</span></button>
+        <p class="note">Fictional checkout · No payment will be taken</p>
+      </section>
+    </main>
+    <dialog aria-labelledby="order-title">
+      <h2 id="order-title">Your sample order</h2>
+      <p id="summary"></p>
+      <p>This demo ends here. You won’t be charged.</p>
+      <form method="dialog"><button>Back to checkout</button></form>
+    </dialog>
+    <script>
+      const terms = document.querySelector('[data-testid="terms"]');
+      const total = document.querySelector('[data-testid="total"]');
+      const renewal = document.querySelector('#renewal');
+      const dialog = document.querySelector('dialog');
+
+      if (new URLSearchParams(location.search).get('version') === 'after') {
+        terms.textContent = 'Contact support to review cancellation eligibility before renewal.';
+      }
+
+      document.querySelector('fieldset').addEventListener('change', event => {
+        const annual = event.target.value === 'annual';
+        total.textContent = annual ? '$120.00' : '$12.00';
+        renewal.textContent = annual
+          ? 'Renews annually on January 1, 2028.'
+          : 'Renews monthly on February 1, 2027.';
+      });
+
+      document.querySelector('#review').addEventListener('click', () => {
+        document.querySelector('#summary').textContent =
+          total.textContent + ' today. ' + renewal.textContent + ' ' + terms.textContent;
+        dialog.showModal();
+      });
+    </script>
+  </body>
+</html>
