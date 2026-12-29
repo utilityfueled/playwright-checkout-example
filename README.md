@@ -39,7 +39,7 @@ The images above are sample output. Open the `evidence/` folder after a run for 
 
 ## Run on GitHub Actions
 
-The [workflow](.github/workflows/visual-check.yml) runs on pull requests, pushes to main and manual dispatch. In **Actions → Checkout visual review**, open a run and download **checkout-evidence** under **Artifacts**. The four files remain available for seven days. Use only fictional or redacted data in public artifacts.
+The [workflow](.github/workflows/visual-check.yml) runs on pull requests, pushes to main and manual dispatch. Open a [Checkout visual review run](https://github.com/utilityfueled/playwright-checkout-example/actions/workflows/visual-check.yml) to see the checks. Signed-in GitHub users can download **checkout-evidence** under **Artifacts** for seven days. The [before](docs/before.png), [after](docs/after.png) and [diff](docs/diff.png) images are also available here without an account. Use only fictional or redacted data in public artifacts.
 
 ## Bring the question to review
 
@@ -47,4 +47,4 @@ The [workflow](.github/workflows/visual-check.yml) runs on pull requests, pushes
 
 - [Copy the GitHub PR template](.github/pull_request_template.md) into your repository’s `.github/` directory. If you already use a template, add only the sections you need.
 - [Use six acceptance criteria](acceptance-criteria.feature) in tickets or pull requests. These Given/When/Then scenarios are examples. To run them in Cucumber, add step definitions.
-- [See how to review a similar cancellation change in a Product Changes report](https://releasenotary.com/product-behavior-proof) or [read the Playwright walkthrough](https://releasenotary.com/blog/playwright-visual-regression-github-actions).
+- [See how to review a similar cancellation change in a Product Changes report](https://releasenotary.com/product-behavior-proof).
